@@ -4,16 +4,21 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Image from "next/image";
 import { useForm, ValidationError } from "@formspree/react";
+import {
+  toLocalISODate,
+  validateReservationTime,
+  formatTime,
+} from "@/lib/hours";
 
 export default function ReservationsPage() {
   // ID do formulário no Formspree
   const [state, handleSubmit] = useForm("xanddlzl");
 
-  // Datas mínimas e máximas
-  const today = new Date().toISOString().split("T")[0]; // Data de hoje
+  // Min and max reservation dates, in the user's local time zone
+  const today = toLocalISODate();
   const twoMonthsLater = new Date();
   twoMonthsLater.setMonth(twoMonthsLater.getMonth() + 2);
-  const maxDate = twoMonthsLater.toISOString().split("T")[0];
+  const maxDate = toLocalISODate(twoMonthsLater);
 
   return (
     <>
@@ -149,31 +154,21 @@ export default function ReservationsPage() {
                 onChange={(e) => {
                   const dateInput = document.getElementById("date").value;
                   if (!dateInput) return;
-                  const day = new Date(dateInput).getDay(); // 0=Dom, 1=Seg, ..., 6=Sáb
-                  const time = e.target.value;
 
-                  const horarios = {
-                    0: ["12:00", "21:30"], // Domingo
-                    1: null, // Segunda fechado
-                    2: ["17:00", "21:30"], // Terça
-                    3: ["17:00", "21:30"], // Quarta
-                    4: ["17:00", "21:30"], // Quinta
-                    5: ["17:00", "23:00"], // Sexta
-                    6: ["17:00", "23:00"], // Sábado
-                  };
+                  const result = validateReservationTime(
+                    dateInput,
+                    e.target.value
+                  );
+                  if (result.valid) return;
 
-                  if (!horarios[day]) {
+                  if (result.reason === "closed") {
                     alert("Estamos fechados neste dia. Escolha outra data.");
-                    e.target.value = "";
-                    return;
-                  }
-
-                  if (time < horarios[day][0] || time > horarios[day][1]) {
+                  } else {
                     alert(
-                      `O horário disponível neste dia é entre ${horarios[day][0]} e ${horarios[day][1]}`
+                      `O horário disponível neste dia é entre ${formatTime(result.open)} e ${formatTime(result.close)}`
                     );
-                    e.target.value = "";
                   }
+                  e.target.value = "";
                 }}
               />
             </div>
