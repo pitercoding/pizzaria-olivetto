@@ -19,7 +19,7 @@ const images = [
   { thumb: "/gallery/galeria10-thumb.webp", full: "/gallery/galeria10-large.webp", alt: "Pizza vegetariana" },
 ];
 
-export default function GaleriaPage() {
+export default function GalleryView() {
   const [currentIndex, setCurrentIndex] = useState(null);
   const isOpen = currentIndex !== null;
 

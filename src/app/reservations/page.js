@@ -2,6 +2,14 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Image from "next/image";
 import ReservationForm from "@/components/ReservationForm";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Reservas",
+  description:
+    "Reserve sua mesa na Pizzaria Olivetto, no centro do Rio de Janeiro. Preencha o formulário e receba a confirmação por e-mail.",
+  path: "/reservations",
+});
 
 export default function ReservationsPage() {
   return (
