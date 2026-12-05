@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@formspree/react": "^3.0.0",
@@ -18,8 +20,14 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^9",
     "eslint-config-next": "^15.5.29",
-    "tailwindcss": "^4"
+    "jsdom": "^31.0.1",
+    "tailwindcss": "^4",
+    "vitest": "^5.1.2"
   }
 }
