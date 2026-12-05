@@ -18,13 +18,16 @@ export default function Header() {
   return (
     <header className="fixed top-0 left-0 w-full bg-white shadow-md z-50">
       <div className="max-w-7xl mx-auto flex justify-between items-center p-4">
-        {/* Nome do restaurante */}
-        <div className="text-2xl font-bold font-serif-footer">
+        {/* Restaurant name (links to the home page) */}
+        <Link href="/" className="text-2xl font-bold font-serif-footer">
           Pizzaria Olivetto
-        </div>
+        </Link>
 
         {/* Menu desktop */}
-        <nav className="space-x-6 hidden md:flex font-sans-footer">
+        <nav
+          aria-label="Menu principal"
+          className="space-x-6 hidden md:flex font-sans-footer"
+        >
           {menuLinks.map((link) =>
             link.isPdf ? (
               <a
@@ -73,6 +76,10 @@ export default function Header() {
 
           {/* Hamburger animado */}
           <button
+            type="button"
+            aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
             className="md:hidden flex flex-col justify-between w-6 h-5 relative z-50"
             onClick={() => setIsOpen(!isOpen)}
           >
@@ -97,7 +104,11 @@ export default function Header() {
 
       {/* Menu mobile */}
       {isOpen && (
-        <nav className="flex flex-col space-y-2 p-4 bg-white md:hidden overflow-hidden font-sans-footer">
+        <nav
+          id="mobile-menu"
+          aria-label="Menu principal (celular)"
+          className="flex flex-col space-y-2 p-4 bg-white md:hidden overflow-hidden font-sans-footer"
+        >
           {menuLinks.map((link) =>
             link.isPdf ? (
               <a
@@ -106,6 +117,7 @@ export default function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-black hover:translate-x-2 transition-transform duration-200"
+                onClick={() => setIsOpen(false)}
               >
                 {link.label}
               </a>
@@ -114,6 +126,7 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 className="text-black hover:translate-x-2 transition-transform duration-200"
+                onClick={() => setIsOpen(false)}
               >
                 {link.label}
               </Link>

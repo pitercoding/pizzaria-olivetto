@@ -24,9 +24,9 @@ export default function Hero() {
         </h1>
 
         {/* Subtítulo */}
-        <h3 className="text-[35px] md:text-2xl mb-6 font-sans font-medium">
+        <p className="text-[35px] md:text-2xl mb-6 font-sans font-medium">
           Um pedaço da Itália no centro do Rio de Janeiro
-        </h3>
+        </p>
 
         {/* Botão transparente que leva para /reservations */}
         <Link

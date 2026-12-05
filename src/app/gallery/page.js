@@ -3,9 +3,9 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
-// Thumb (para grid), full (para modal) e alt (acessibilidade)
+// Thumbnail (grid), full-size image (modal) and alt text (accessibility)
 const images = [
   { thumb: "/gallery/galeria1-thumb.webp", full: "/gallery/galeria1-large.webp", alt: "Ambiente interno 1" },
   { thumb: "/gallery/galeria2-thumb.webp", full: "/gallery/galeria2-large.webp", alt: "Ambiente interno 2" },
@@ -21,30 +21,68 @@ const images = [
 
 export default function GaleriaPage() {
   const [currentIndex, setCurrentIndex] = useState(null);
+  const isOpen = currentIndex !== null;
 
-  const openImage = (index) => setCurrentIndex(index);
+  const thumbRefs = useRef([]);
+  const openedFromIndex = useRef(null);
+  const dialogRef = useRef(null);
+  const closeButtonRef = useRef(null);
+
+  const openImage = (index) => {
+    openedFromIndex.current = index;
+    setCurrentIndex(index);
+  };
   const closeImage = () => setCurrentIndex(null);
 
-  const showPrev = () => setCurrentIndex(prev => (prev > 0 ? prev - 1 : images.length - 1));
-  const showNext = () => setCurrentIndex(prev => (prev < images.length - 1 ? prev + 1 : 0));
+  const showPrev = () =>
+    setCurrentIndex((prev) => (prev > 0 ? prev - 1 : images.length - 1));
+  const showNext = () =>
+    setCurrentIndex((prev) => (prev < images.length - 1 ? prev + 1 : 0));
 
-  // Atalhos de teclado
+  // While the modal is open: keyboard shortcuts, focus trap and focus restore.
+  // Only depends on `isOpen`, so it does not re-run when the image changes.
   useEffect(() => {
-    if (currentIndex === null) return;
+    if (!isOpen) return;
+
+    const thumbs = thumbRefs.current;
+    closeButtonRef.current?.focus();
+
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") closeImage();
-      if (e.key === "ArrowLeft") showPrev();
-      if (e.key === "ArrowRight") showNext();
+      if (e.key === "Escape") {
+        setCurrentIndex(null);
+      } else if (e.key === "ArrowLeft") {
+        setCurrentIndex((prev) => (prev > 0 ? prev - 1 : images.length - 1));
+      } else if (e.key === "ArrowRight") {
+        setCurrentIndex((prev) => (prev < images.length - 1 ? prev + 1 : 0));
+      } else if (e.key === "Tab") {
+        // Keep keyboard focus inside the dialog
+        const focusable = dialogRef.current?.querySelectorAll("button");
+        if (!focusable || focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
+
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [currentIndex]);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      // Give focus back to the thumbnail that opened the modal
+      thumbs[openedFromIndex.current]?.focus();
+    };
+  }, [isOpen]);
 
   return (
     <>
       <Header />
 
-      {/* Banner full-width */}
+      {/* Full-width banner */}
       <div className="relative w-full h-64 md:h-80 lg:h-96 mb-10 flex items-center justify-center">
         <Image
           src="/gallery/banner-galeria.webp"
@@ -60,38 +98,53 @@ export default function GaleriaPage() {
         </div>
       </div>
 
-      {/* Conteúdo centralizado */}
+      {/* Centered content */}
       <main className="max-w-7xl mx-auto px-4 py-10">
-        {/* Grid responsivo */}
+        {/* Responsive grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {images.map((img, index) => (
-            <div
-              key={index}
-              className="relative w-full h-48 cursor-pointer"
+            <button
+              type="button"
+              key={img.thumb}
+              ref={(el) => {
+                thumbRefs.current[index] = el;
+              }}
+              className="relative w-full h-48 cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
               onClick={() => openImage(index)}
+              aria-label={`Ampliar foto: ${img.alt}`}
+              aria-haspopup="dialog"
             >
               <Image
                 src={img.thumb}
-                alt={img.alt}
+                alt=""
                 fill
                 className="object-cover rounded-lg shadow-md hover:opacity-80 transition"
               />
-            </div>
+            </button>
           ))}
         </div>
       </main>
 
-      {/* Modal fullscreen */}
-      {currentIndex !== null && (
-        <div className="fixed inset-0 bg-black bg-opacity-90 flex justify-center items-center z-50">
+      {/* Fullscreen modal */}
+      {isOpen && (
+        <div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${images[currentIndex].alt}, foto ${currentIndex + 1} de ${images.length}`}
+          className="fixed inset-0 bg-black bg-opacity-90 flex justify-center items-center z-50"
+        >
           <button
+            type="button"
+            ref={closeButtonRef}
             onClick={closeImage}
+            aria-label="Fechar galeria ampliada"
             className="absolute top-4 right-6 text-white text-3xl font-bold"
           >
-            ✕
+            <span aria-hidden="true">✕</span>
           </button>
 
-          {/* Imagem ampliada */}
+          {/* Enlarged image */}
           <div className="relative max-w-4xl w-full flex justify-center">
             <Image
               src={images[currentIndex].full}
@@ -102,18 +155,22 @@ export default function GaleriaPage() {
             />
           </div>
 
-          {/* Botões de navegação */}
+          {/* Navigation buttons */}
           <button
+            type="button"
             onClick={showPrev}
+            aria-label="Foto anterior"
             className="absolute left-6 text-white text-4xl font-bold px-2 py-1 bg-black bg-opacity-40 rounded-full hover:bg-opacity-70"
           >
-            ‹
+            <span aria-hidden="true">‹</span>
           </button>
           <button
+            type="button"
             onClick={showNext}
+            aria-label="Próxima foto"
             className="absolute right-6 text-white text-4xl font-bold px-2 py-1 bg-black bg-opacity-40 rounded-full hover:bg-opacity-70"
           >
-            ›
+            <span aria-hidden="true">›</span>
           </button>
         </div>
       )}
