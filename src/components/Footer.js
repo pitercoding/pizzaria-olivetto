@@ -7,7 +7,7 @@ export default function Footer() {
   return (
     <footer className="bg-gray-800 text-white py-10">
       <div className="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-10">
-        {/* Coluna 1 - Nome e endereço */}
+        {/* Column 1 - Name and address */}
         <div>
           <h3 className="text-[18px] font-sans font-bold mb-2">
             Pizzaria Olivetto
@@ -17,7 +17,7 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Coluna 2 - Links rápidos */}
+        {/* Column 2 - Quick links */}
         <div>
           <h3 className="text-[18px] font-sans font-bold mb-2">
             Links Rápidos
@@ -37,7 +37,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Coluna 3 - Redes sociais */}
+        {/* Column 3 - Social networks */}
         <div>
           <h3 className="text-[18px] font-sans font-bold mb-2">
             Redes Sociais
@@ -65,7 +65,7 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Linha de créditos */}
+      {/* Credits line */}
       <div className="border-t border-gray-700 mt-8 pt-6 text-center">
         <p className="text-sm text-gray-400 font-sans">
           Desenvolvido por <span className="font-semibold">Piter Gomes</span>

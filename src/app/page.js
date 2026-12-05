@@ -23,10 +23,10 @@ export default function Home() {
         }}
       />
 
-      {/* Header fixo */}
+      {/* Fixed header */}
       <Header />
 
-      {/* Conteúdo principal */}
+      {/* Main content */}
       <main className="pt-20">
         <Hero />
         <Welcome />
@@ -36,7 +36,7 @@ export default function Home() {
         <FAQ />
       </main>
 
-      {/* Rodapé */}
+      {/* Footer */}
       <Footer />
     </>
   );

@@ -32,7 +32,7 @@ export default function ReservationsPage() {
         </div>
       </div>
 
-      {/* Conteúdo principal */}
+      {/* Main content */}
       <main className="max-w-2xl mx-auto px-4 py-16">
         <h2 className="text-3xl md:text-4xl font-bold font-serif text-center mb-10">
           Preencha o Formulário

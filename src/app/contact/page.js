@@ -15,7 +15,7 @@ export default function ContactPage() {
     <>
       <Header />
 
-      {/* Banner com overlay e título padronizado */}
+      {/* Banner with overlay and standard title */}
       <div className="relative w-full h-64 md:h-80 lg:h-96 mb-10 flex items-center justify-center">
         <Image
           src="/gallery/contact-banner.webp"
@@ -24,7 +24,7 @@ export default function ContactPage() {
           className="object-cover object-center rounded-lg"
           preload
         />
-        {/* Overlay escuro transparente */}
+        {/* Transparent dark overlay */}
         <div className="absolute inset-0 bg-black/30 rounded-lg flex items-center justify-center">
           <h1 className="text-5xl md:text-7xl font-serif font-bold text-white text-center px-4">
             Contato
@@ -32,9 +32,9 @@ export default function ContactPage() {
         </div>
       </div>
 
-      {/* Conteúdo principal */}
+      {/* Main content */}
       <main className="max-w-7xl mx-auto px-4 py-16 text-center">
-        {/* Três itens de contato */}
+        {/* Three contact items */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-16">
           <div className="flex flex-col items-center">
             <span className="text-5xl mb-4">

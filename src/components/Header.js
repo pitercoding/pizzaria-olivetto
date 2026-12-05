@@ -23,7 +23,7 @@ export default function Header() {
           Pizzaria Olivetto
         </Link>
 
-        {/* Menu desktop */}
+        {/* Desktop menu */}
         <nav
           aria-label="Menu principal"
           className="space-x-6 hidden md:flex font-sans-footer"
@@ -74,7 +74,7 @@ export default function Header() {
             </a>
           </div>
 
-          {/* Hamburger animado */}
+          {/* Animated hamburger */}
           <button
             type="button"
             aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
@@ -102,7 +102,7 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Menu mobile */}
+      {/* Mobile menu */}
       {isOpen && (
         <nav
           id="mobile-menu"
