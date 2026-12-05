@@ -17,14 +17,14 @@ export default function Hero() {
       <div className="absolute inset-0 bg-black/40"></div>
 
       {/* Hero content */}
-      <div className="relative z-10 max-w-3xl px-4">
+      <div className="relative z-10 w-full max-w-3xl px-4">
         {/* Title */}
-        <h1 className="text-[60px] md:text-6xl font-serif font-bold mb-4">
+        <h1 className="text-5xl min-[400px]:text-6xl font-serif font-bold mb-4">
           PIZZARIA OLIVETTO
         </h1>
 
         {/* Subtitle */}
-        <p className="text-[35px] md:text-2xl mb-6 font-sans font-medium">
+        <p className="text-2xl sm:text-3xl lg:text-4xl mb-6 font-sans font-medium">
           Um pedaço da Itália no centro do Rio de Janeiro
         </p>
 
@@ -37,7 +37,7 @@ export default function Hero() {
         </Link>
 
         {/* Explanatory paragraph */}
-        <p className="mt-4 text-xs md:text-base text-white/90 font-sans">
+        <p className="mt-4 text-sm md:text-base text-white/90 font-sans">
           Processamos os pedidos de reserva o mais rápido possível – sua reserva é ativada assim que você receber nossa confirmação.
         </p>
       </div>

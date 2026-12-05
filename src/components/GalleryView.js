@@ -139,7 +139,7 @@ export default function GalleryView() {
             ref={closeButtonRef}
             onClick={closeImage}
             aria-label="Fechar galeria ampliada"
-            className="absolute top-4 right-6 text-white text-3xl font-bold"
+            className="absolute top-3 right-3 flex h-12 w-12 items-center justify-center text-white text-3xl font-bold"
           >
             <span aria-hidden="true">✕</span>
           </button>
@@ -160,7 +160,7 @@ export default function GalleryView() {
             type="button"
             onClick={showPrev}
             aria-label="Foto anterior"
-            className="absolute left-6 text-white text-4xl font-bold px-2 py-1 bg-black/40 rounded-full hover:bg-black/70"
+            className="absolute left-3 sm:left-6 flex h-12 w-12 items-center justify-center text-white text-4xl font-bold bg-black/40 rounded-full hover:bg-black/70"
           >
             <span aria-hidden="true">‹</span>
           </button>
@@ -168,7 +168,7 @@ export default function GalleryView() {
             type="button"
             onClick={showNext}
             aria-label="Próxima foto"
-            className="absolute right-6 text-white text-4xl font-bold px-2 py-1 bg-black/40 rounded-full hover:bg-black/70"
+            className="absolute right-3 sm:right-6 flex h-12 w-12 items-center justify-center text-white text-4xl font-bold bg-black/40 rounded-full hover:bg-black/70"
           >
             <span aria-hidden="true">›</span>
           </button>

@@ -12,6 +12,7 @@ export default function Header() {
     { href: "/gallery", label: "Galeria" },
     { href: "/menu.pdf", label: "Menu", isPdf: true },
     { href: "/bebidas.pdf", label: "Bebidas", isPdf: true },
+    { href: "/reservations", label: "Reservas" },
     { href: "/contact", label: "Contato" },
   ];
 
@@ -26,7 +27,7 @@ export default function Header() {
         {/* Desktop menu */}
         <nav
           aria-label="Menu principal"
-          className="space-x-6 hidden md:flex font-sans-footer"
+          className="space-x-4 lg:space-x-6 hidden md:flex font-sans-footer"
         >
           {menuLinks.map((link) =>
             link.isPdf ? (
@@ -53,13 +54,13 @@ export default function Header() {
 
         {/* Social icons + Hamburger */}
         <div className="flex items-center space-x-4 md:space-x-2">
-          <div className="flex space-x-4 text-2xl">
+          <div className="flex gap-4 text-2xl">
             <a
               href="https://www.instagram.com/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="text-black hover:scale-110 transition-transform duration-300"
+              className="p-2 -m-2 text-black hover:scale-110 transition-transform duration-300"
             >
               <FaInstagram />
             </a>
@@ -68,7 +69,7 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="TikTok"
-              className="text-black hover:scale-110 transition-transform duration-300"
+              className="p-2 -m-2 text-black hover:scale-110 transition-transform duration-300"
             >
               <FaTiktok />
             </a>
@@ -80,7 +81,7 @@ export default function Header() {
             aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
-            className="md:hidden flex flex-col justify-between w-6 h-5 relative z-50"
+            className="md:hidden flex flex-col justify-between w-6 h-5 relative z-50 after:absolute after:-inset-2 after:content-['']"
             onClick={() => setIsOpen(!isOpen)}
           >
             <span
@@ -107,7 +108,7 @@ export default function Header() {
         <nav
           id="mobile-menu"
           aria-label="Menu principal (celular)"
-          className="flex flex-col space-y-2 p-4 bg-white md:hidden overflow-hidden font-sans-footer"
+          className="flex flex-col px-4 pb-2 bg-white md:hidden overflow-hidden font-sans-footer"
         >
           {menuLinks.map((link) =>
             link.isPdf ? (
@@ -116,7 +117,7 @@ export default function Header() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-black hover:translate-x-2 transition-transform duration-200"
+                className="py-3 text-black hover:translate-x-2 transition-transform duration-200"
                 onClick={() => setIsOpen(false)}
               >
                 {link.label}
@@ -125,7 +126,7 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-black hover:translate-x-2 transition-transform duration-200"
+                className="py-3 text-black hover:translate-x-2 transition-transform duration-200"
                 onClick={() => setIsOpen(false)}
               >
                 {link.label}

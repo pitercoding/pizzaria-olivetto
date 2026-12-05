@@ -16,7 +16,7 @@ export default function Drinks() {
 
       {/* Content */}
       {/* Title */}
-      <h2 className="text-[90px] font-serif font-bold mb-6">Bebidas</h2>
+      <h2 className="text-7xl sm:text-[90px] font-serif font-bold mb-6 text-center px-4">Bebidas</h2>
 
       {/* Button/link to the PDF */}
       <a 
