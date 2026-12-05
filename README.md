@@ -16,6 +16,7 @@ The interface is in Brazilian Portuguese, because the fictional restaurant is in
 
 ## Table of contents
 
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Tech stack](#tech-stack)
 - [Architecture](#architecture)
@@ -29,6 +30,22 @@ The interface is in Brazilian Portuguese, because the fictional restaurant is in
 - [Known limitations](#known-limitations)
 - [License](#license)
 - [Author](#author)
+
+## Screenshots
+
+The interface is in Brazilian Portuguese. The reservation screens use fictional data, and no request was sent while capturing them.
+
+| Home | Photo gallery |
+| --- | --- |
+| ![Home page with the hero section](docs/screenshots/home-desktop.jpg) | ![Gallery lightbox showing a pasta dish](docs/screenshots/gallery-lightbox.jpg) |
+
+| Reservation form | Reservation confirmation |
+| --- | --- |
+| ![Reservation form filled in with fictional data](docs/screenshots/reservation-form.jpg) | ![Confirmation card summarizing the reservation](docs/screenshots/reservation-confirmation.jpg) |
+
+| Home on a phone | Reservation form on a phone |
+| --- | --- |
+| ![Home page on a 390 px wide screen](docs/screenshots/home-mobile.jpg) | ![Reservation form on a 390 px wide screen](docs/screenshots/reservation-mobile.jpg) |
 
 ## Features
 
