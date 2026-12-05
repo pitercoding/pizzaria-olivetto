@@ -11,12 +11,12 @@ export default function Welcome() {
   return (
     <section className="max-w-7xl mx-auto py-20 px-4 grid md:grid-cols-2 gap-10 items-center">
       <div>
-        {/* Título */}
+        {/* Title */}
         <h2 className="text-[40px] font-serif font-bold mb-6">
           Benvenuti alla Pizzeria Olivetto!
         </h2>
 
-        {/* Parágrafos */}
+        {/* Paragraphs */}
         <div className="space-y-4">
           {paragraphs.map((text, index) => (
             <p key={index} className="text-[20px] text-gray-700 font-sans">

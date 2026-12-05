@@ -118,7 +118,7 @@ export default function ReservationForm() {
         />
       </div>
 
-      {/* Nome */}
+      {/* Name */}
       <div>
         <label htmlFor="name" className="block text-left font-medium mb-2">
           Nome
@@ -133,7 +133,7 @@ export default function ReservationForm() {
         <ValidationError prefix="Nome" field="name" errors={state.errors} />
       </div>
 
-      {/* E-mail */}
+      {/* Email */}
       <div>
         <label htmlFor="email" className="block text-left font-medium mb-2">
           E-mail
@@ -148,7 +148,7 @@ export default function ReservationForm() {
         <ValidationError prefix="Email" field="email" errors={state.errors} />
       </div>
 
-      {/* Telefone */}
+      {/* Phone */}
       <div>
         <label htmlFor="phone" className="block text-left font-medium mb-2">
           Telefone
@@ -163,7 +163,7 @@ export default function ReservationForm() {
         <ValidationError prefix="Telefone" field="phone" errors={state.errors} />
       </div>
 
-      {/* Data e Hora */}
+      {/* Date and time */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label htmlFor="date" className="block text-left font-medium mb-2">
@@ -187,7 +187,7 @@ export default function ReservationForm() {
         </div>
       </div>
 
-      {/* Número de pessoas */}
+      {/* Number of guests */}
       <div>
         <label htmlFor="guests" className="block text-left font-medium mb-2">
           Número de pessoas
@@ -202,7 +202,7 @@ export default function ReservationForm() {
         {renderError("guests")}
       </div>
 
-      {/* Mensagem opcional */}
+      {/* Optional message */}
       <div>
         <label htmlFor="message" className="block text-left font-medium mb-2">
           Mensagem adicional (opcional)
@@ -214,7 +214,7 @@ export default function ReservationForm() {
         ></textarea>
       </div>
 
-      {/* Botão */}
+      {/* Button */}
       <div className="text-center">
         <button
           type="submit"
@@ -225,7 +225,7 @@ export default function ReservationForm() {
         </button>
       </div>
 
-      {/* Mensagens de sucesso/erro */}
+      {/* Success and error messages */}
       {state.succeeded && (
         <p role="status" className="text-green-600 mt-4 text-center">
           Reserva enviada com sucesso! Aguarde nossa confirmação por E-mail
