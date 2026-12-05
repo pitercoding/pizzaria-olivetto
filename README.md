@@ -1,218 +1,204 @@
-<h1 align="center">🍕 Pizzaria Olivetto (PT-BR)</h1>
+# Pizzaria Olivetto
 
-<p align="center">
-  🌎 <strong>Languages:</strong><br>
-  <a href="README.md">🇧🇷 Português</a> |
-  <a href="README.en.md">🇺🇸 English</a>
-</p>
+A responsive website for a fictional wood-fired pizzeria in downtown Rio de Janeiro, with an online reservation form, opening-hours validation and per-page SEO. Built as a portfolio project with Next.js and Tailwind CSS.
 
-Este é um projeto pessoal desenvolvido para **portfólio**.
+[![CI](https://github.com/pitercoding/pizzaria-olivetto/actions/workflows/ci.yml/badge.svg)](https://github.com/pitercoding/pizzaria-olivetto/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![Tested with Vitest](https://img.shields.io/badge/tested_with-Vitest-6E9F18?logo=vitest&logoColor=white)
+[![Deployed on Vercel](https://img.shields.io/badge/deployed_on-Vercel-000000?logo=vercel&logoColor=white)](https://pizzaria-olivetto.vercel.app/)
 
-O objetivo foi **aprender na prática** como estruturar um site moderno, responsivo e elegante usando **Next.js**, **TailwindCSS** e **Vercel**, simulando a presença digital de uma pizzaria fictícia.
+**Live demo: <https://pizzaria-olivetto.vercel.app/>**
 
-Foi um processo de bastante **aprendizado e esforço**, pois muitas ferramentas utilizadas eram novas para mim. Além de codar, precisei pensar em **UX**, **regras de negócio**, **imagens**, **estrutura de conteúdo** e **deploy**.
+The interface is in Brazilian Portuguese, because the fictional restaurant is in Rio de Janeiro. The code, comments and documentation are in English.
 
-## 🚀 Tecnologias utilizadas
+## Table of contents
 
-- **Next.js (React)** → frontend dinâmico, rotas simples e SEO otimizado.
-- **TailwindCSS** → estilização rápida, responsiva e profissional.
-- **Formspree** → gerenciamento inicial de reservas online (1 a 10 pessoas).
-- **Vercel** → hospedagem gratuita, CI/CD e deploy automático.
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Architecture](#architecture)
+- [Project structure](#project-structure)
+- [Getting started](#getting-started)
+- [Configuration](#configuration)
+- [Business rules](#business-rules)
+- [Testing](#testing)
+- [CI/CD and deployment](#cicd-and-deployment)
+- [Quality notes](#quality-notes)
+- [Known limitations](#known-limitations)
+- [License](#license)
+- [Author](#author)
 
-## 📂 Estrutura do Projeto
+## Features
 
-Cada seção foi construída como um **componente React independente** para manter a organização e facilitar a manutenção:
+- **Home page** with hero, welcome text, menu and drinks sections, opening hours with an embedded map, and an accessible FAQ accordion.
+- **Photo gallery** with a lightbox: keyboard navigation, focus trapping, Escape to close, and labelled controls.
+- **Reservation form** with inline validation, a hidden honeypot field against spam, and a confirmation card that summarizes the booking after a successful submission.
+- **Opening hours as a single source of truth**: the hours shown on the page and the hours enforced by the form come from the same module.
+- **Contact page** with e-mail, phone, address and Google Maps.
+- **SEO**: per-page metadata with canonical URLs and Open Graph tags, `sitemap.xml`, `robots.txt` and `Restaurant` structured data (JSON-LD).
+- **Responsive layout** checked from 320 px phones to desktop, with touch-friendly controls and a Portuguese 404 page.
+- **Menu and drinks list** served as PDFs from `public/`.
 
-- `Header.js` → Navbar fixa com logo, links e redes sociais.
-- `Hero.js` → Capa inicial com imagem de fundo e botão de reserva.
-- `Welcome.js` → Seção de boas-vindas com texto e imagem em grid.
-- `Menu.js` → Botão de acesso ao cardápio em PDF.
-- `Drinks.js` → Seção exclusiva para bebidas (layout semelhante ao Menu).
-- `Hours.js` → Horário de funcionamento + mapa.
-- `FAQ.js` → Perguntas frequentes em acordeão.
-- `Footer.js` → Endereço, links rápidos e redes sociais.
+## Tech stack
 
-Rotas principais:
+| Area | Technology |
+| --- | --- |
+| Framework | Next.js 16 (App Router, static prerendering, Turbopack) |
+| UI | React 19, Tailwind CSS 4, React Icons |
+| Fonts and images | `next/font` (self-hosted Google fonts), `next/image` |
+| Forms | Formspree (`@formspree/react`) |
+| Tests | Vitest, Testing Library, jsdom |
+| Linting | ESLint 9 with `eslint-config-next` |
+| CI | GitHub Actions, Dependabot |
+| Hosting | Vercel |
 
-- `/` → Página inicial
-- `/gallery` → Galeria de fotos
-- `/reservas` → Formulário de reservas (Formspree)
-- `/contact` → Página de contato
+## Architecture
 
-## 🎨 Estilo e Design (TailwindCSS)
+The site is fully static. There is no custom backend and no database: reservation requests are sent from the browser to Formspree, which e-mails them to the restaurant.
 
-- **Layout**: Grid + Flexbox para disposição de texto e imagens.
-- **Tipografia**: Fontes serifadas para títulos, sans-serif para corpo.
-- **Responsividade**: mobile-first com classes `md:` e `lg:`.
-- **Botões**: bordas arredondadas (`rounded-xl`) e animações suaves (`hover:scale-105`).
-- **Hero/Menu**: seções em tela cheia (`h-screen`) com imagens de fundo (`object-cover`).
-
-Exemplo de estilização (botão do Menu):
-``` jsx
-<button className="bg-transparent border border-white text-white py-3 px-6 rounded-xl font-bold hover:scale-105 transition-transform duration-300">
-  Acesse agora
-</button>
+```mermaid
+flowchart LR
+  U[Browser] -->|HTTPS| V[Vercel: static Next.js site]
+  V --> A[public/: images and PDFs]
+  U -->|POST reservation| F[Formspree]
+  F -->|e-mail| R[Restaurant]
+  U -->|iframe| G[Google Maps]
 ```
 
-## 📑 Cardápio
+This keeps hosting free and the attack surface small, which fits a small restaurant. A database and an admin panel would only make sense together with real reservation management (table conflicts, confirmations), and are intentionally out of scope.
 
-O **cardápio** foi disponibilizado em **PDF**, colocado dentro da pasta `/public/`.
-Isso permite **download ou visualização no navegador**, mantendo o layout original.
-``` jsx
-<a href="/menu.pdf" target="_blank" rel="noopener noreferrer">
-  Ver Cardápio
-</a>
-```
-📌 **Prós**: rápido de implementar, ideal para impressão, mantém design original.
-📌 **Contras**: não amigável para SEO, menos responsivo em mobile.
+## Project structure
 
-## 📅 Reservas Online
-
-Foi criado um formulário simples com integração ao **Formspree**, que envia os dados por e-mail. Escolhi esse método por pensar no desafio de um restaurante pequeno que não tem como investir muito ainda.
-
-**Campos principais**:
-
-- Nome completo
-- Telefone
-- E-mail
-- Data da reserva (Validado para um período do dia atual até no máximo 2 meses a frente)
-- Horário (pré-definido: 18h, 19h30, 21h)
-- Número de pessoas (1 a 10)
-
-Fluxo:
-1. Cliente preenche o formulário.
-2. Solicitação é enviada via Formspree.
-3. Restaurante responde manualmente para confirmar.
-
-``` jsx
-  const today = new Date().toISOString().split("T")[0]; // Data de hoje
-  const twoMonthsLater = new Date();
-  twoMonthsLater.setMonth(twoMonthsLater.getMonth() + 2);
-  const maxDate = twoMonthsLater.toISOString().split("T")[0];
+```text
+src/
+  app/                     Routes (App Router)
+    page.js                Home
+    gallery/page.js        Photo gallery
+    reservations/page.js   Reservation form
+    contact/page.js        Contact
+    not-found.js           404 page
+    layout.js              Root layout, fonts, default metadata
+    sitemap.js, robots.js  SEO files
+  components/              UI components and their tests
+  lib/
+    hours.js               Opening hours and time validation (single source of truth)
+    reservation.js         Reservation form validation
+    seo.js                 Page metadata and JSON-LD helpers
+    site.js                Site-wide constants
+public/                    Images and the menu and drinks PDFs
+.github/                   CI workflow, Dependabot config, pull request template
 ```
 
-``` jsx
-{/* Data */}
-            <div>
-              <label
-                htmlFor="date"
-                className="block text-left font-medium mb-2"
-              >
-                Data da Reserva
-              </label>
-              <input
-                type="date"
-                id="date"
-                name="date"
-                required
-                min={today}
-                max={maxDate}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none"
-              />
-            </div>
+Pages are server components that only export their metadata. Interactive parts (reservation form, gallery lightbox, FAQ, mobile menu) are small client components.
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 22.12 or newer (required by the test runner; the CI uses Node 22)
+- npm
+
+### Install and run
+
+```bash
+git clone https://github.com/pitercoding/pizzaria-olivetto.git
+cd pizzaria-olivetto
+npm ci
+npm run dev
 ```
 
-## 🧑‍💻 Exemplo de Código — Header
-``` jsx
-"use client";
+Open <http://localhost:3000>.
 
-import Link from "next/link";
-import { FaInstagram, FaTiktok } from "react-icons/fa";
-import { useState } from "react";
+### Scripts
 
-export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Creates the production build |
+| `npm start` | Serves the production build |
+| `npm run lint` | Runs ESLint |
+| `npm test` | Runs the test suite once |
+| `npm run test:watch` | Runs the tests in watch mode |
 
-  const menuLinks = [
-    { href: "/", label: "Início" },
-    { href: "/gallery", label: "Galeria" },
-    { href: "/menu.pdf", label: "Menu", isPdf: true },
-    { href: "/bebidas.pdf", label: "Bebidas", isPdf: true },
-    { href: "/contact", label: "Contato" },
-  ];
+## Configuration
 
-  return (
-    <header className="fixed top-0 left-0 w-full bg-white shadow-md z-50">
-      <div className="max-w-7xl mx-auto flex justify-between items-center p-4">
-        {/* Nome do restaurante */}
-        <div className="text-2xl font-bold font-serif-footer">
-          Pizzaria Olivetto
-        </div>
+There are no secrets in this project. The only environment variable is optional:
 
-        {/* Menu desktop */}
-        <nav className="space-x-6 hidden md:flex font-sans-footer">
-          {menuLinks.map((link) =>
-            link.isPdf ? (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-black hover:translate-x-1 transition-transform duration-200"
-              >
-                {link.label}
-              </a>
-            ) : (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-black hover:translate-x-1 transition-transform duration-200"
-              >
-                {link.label}
-              </Link>
-            )
-          )}
-        </nav>
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | `https://pizzaria-olivetto.vercel.app` | Public URL used for canonical links, Open Graph tags, the sitemap and structured data. Set it when using a custom domain. |
+
+The Formspree form ID is defined in `src/components/ReservationForm.js`. Form IDs are public by design, since they are visible in any form that posts to Formspree. To use your own form, create one at [formspree.io](https://formspree.io/) and replace the ID.
+
+## Business rules
+
+**Opening hours** (defined in `src/lib/hours.js`):
+
+| Day | Hours |
+| --- | --- |
+| Monday | Closed |
+| Tuesday to Thursday | 17:00 - 23:00 |
+| Friday and Saturday | 17:00 - 00:00 |
+| Sunday | 12:00 - 23:00 |
+
+The kitchen closes at 22:00.
+
+**Reservations**:
+
+- 1 to 10 guests.
+- The date must be between today and two months ahead, in the visitor's local time.
+- The time must fall inside the opening hours of the chosen day, and Mondays are rejected. Changing the date revalidates the time.
+- Name accepts letters only, phone must match `(XX) XXXXX-XXXX`, and any valid e-mail domain is accepted.
+- A reservation is only confirmed when the restaurant replies by e-mail. The success card says so.
+
+Date handling avoids two common time zone bugs: `toISOString()` converts to UTC and can return tomorrow in the evening, and `new Date("YYYY-MM-DD")` is parsed as UTC and can return the previous day in Brazil. The tests run in the `America/Sao_Paulo` time zone for this reason.
+
+## Testing
+
+```bash
+npm test
 ```
 
-## 📌 Regras de Negócio
+The suite has 68 tests covering:
 
-- **Reservas limitadas a 10 pessoas**.
-- **PDFs** separados para **Menu** e **Bebidas**.
-- **Links rápidos no footer** para acesso rápido a menu, bebidas e contato.
-- **Header fixo** → Nome do restaurante sempre visível + menu responsivo (**hambúrguer em mobile**).
-- **SEO otimizado** → uso de imagem `og-image.jpg (1200x630px)` para compartilhamento.
+- Opening hours, time validation and date formatting, including regression tests for the time zone bugs above.
+- Reservation validation rules.
+- The reservation form: inline errors, focus handling, honeypot, revalidation when the date changes, the confirmation card, "make another reservation", and the error state (Formspree is mocked, so no request is sent).
+- The FAQ accordion, the gallery lightbox, the header menu and the 404 page.
+- SEO helpers, including safe JSON-LD serialization.
 
-## 🎯 Aprendizados
+Responsive behavior was checked manually in the browser at 320, 360, 375, 390, 414, 768, 1024 and 1440 px.
 
-- Como estruturar um site profissional com **Next.js** + **Tailwind**.
-- Importância de pensar em **experiência do usuário** (menu simples, botões claros, responsividade).
-- Configuração de formulários com **Formspree**.
-- Deploy automatizado na **Vercel** → push no GitHub já atualiza o site em produção.
-- Desafios de **escolha de imagens**, **identidade visual** e **integração de PDFs**.
+## CI/CD and deployment
 
-## 🌍 Deploy
+- **GitHub Actions** (`.github/workflows/ci.yml`) runs `npm ci`, lint, tests and the production build on every pull request and on pushes to `main`.
+- The `main` branch is protected by a ruleset that requires the "Lint, test and build" check to pass before merging.
+- **Dependabot** opens weekly update pull requests for npm packages (minor and patch updates grouped into one) and for GitHub Actions.
+- **Vercel** builds and deploys `main` automatically, and builds every pull request as a preview.
+- Commits follow [Conventional Commits](https://www.conventionalcommits.org/), and pull requests use the template in `.github/pull_request_template.md`.
 
-O site foi publicado na Vercel:
-👉 <https://pizzaria-olivetto.vercel.app/>
+## Quality notes
 
-Deploy é automático a cada `git push` para a branch principal.
+- **Accessibility**: real buttons with `aria-expanded` for the FAQ and the mobile menu, a labelled dialog with focus handling for the lightbox, inline errors linked with `aria-describedby`, and a confirmation card that receives focus.
+- **Performance**: optimized images, fonts loaded through `next/font` instead of a render-blocking CSS import, and only the first screen of each page preloaded.
+- **Security headers**: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` and `Permissions-Policy`. A Content-Security-Policy is intentionally not set, because a strict one can break the Google Maps embed and the Formspree request.
+- **Dependencies**: `npm audit` reports no known vulnerabilities at the time of writing.
 
-## 📌 Conclusão
+## Known limitations
 
-Esse projeto foi um **marco no meu aprendizado**. Não foi apenas sobre escrever código, mas também sobre **tomar decisões de design, pensar na experiência do cliente, estruturar regras de negócio e usar ferramentas novas**.
+- Reservations are handled by e-mail through Formspree, so there is no real-time availability or table management.
+- The menu and drinks PDFs are large (about 6.7 MB and 1.7 MB) and are served as they are.
+- The phone number and the Instagram and TikTok links are placeholders, because the restaurant is fictional.
+- There are no end-to-end browser tests; the interface is covered by component tests and manual checks.
 
-O resultado é um **site elegante, funcional e responsivo**, que serviu como **laboratório e vitrine** para meu portfólio.
+## License
 
-## ✨ Próximos passos
-- Implementar banco de dados;
-- Painel de administração;
-- Reservas automáticas.
+Released under the [MIT License](LICENSE). The license applies to the source code of this repository.
 
-## 🤝 Contribuições
+## Author
 
-Este projeto está **aberto para contribuições**!  
+**Piter Gomes**, Computer Science student and full-stack developer.
 
-Se você também está aprendendo ou quer ajudar com **ideias e melhorias**, sinta-se à vontade para abrir um **Pull Request** ou **Issue**.
-
-## 📜 **Licença**
-
-Este projeto está sob a licença **MIT**.
-
-## 🧑‍💻 Autor
-
-**Piter Gomes** — Aluno de Ciências da Computação (5º Semestre) & Desenvolvedor Full-Stack
-
-📧 [Email](mailto:piterg.bio@gmail.com) | 💼 [LinkedIn](https://www.linkedin.com/in/piter-gomes-4a39281a1/) | 💻 [GitHub](https://github.com/pitercoding) | 🌐 [Portfolio](https://portfolio-pitergomes.vercel.app/)
-
-
+[LinkedIn](https://www.linkedin.com/in/piter-gomes-4a39281a1/) | [GitHub](https://github.com/pitercoding) | [Portfolio](https://portfolio-pitergomes.vercel.app/)
