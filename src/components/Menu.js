@@ -18,7 +18,7 @@ export default function Menu() {
 
       {/* Content */}
       {/* Title */}
-      <h2 className="text-[90px] font-serif font-bold mb-6 z-10 relative">
+      <h2 className="text-7xl sm:text-[90px] font-serif font-bold mb-6 z-10 relative text-center px-4">
         Menu
       </h2>
 
