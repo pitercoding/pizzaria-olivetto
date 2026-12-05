@@ -10,7 +10,6 @@ export default function Menu() {
           alt="Fundo do Menu"
           fill
           className="object-cover object-center"
-          priority
         />
       </div>
 

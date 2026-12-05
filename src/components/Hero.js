@@ -10,7 +10,7 @@ export default function Hero() {
         alt="Banner do restaurante"
         fill
         className="object-cover object-center"
-        priority
+        preload
       />
 
       {/* Sobreposição escura para contraste do texto */}

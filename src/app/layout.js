@@ -1,4 +1,9 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  Cardo,
+  Cormorant_Garamond,
+  Lato,
+  Source_Sans_3,
+} from "next/font/google";
 import "./globals.css";
 import {
   OG_IMAGE,
@@ -7,14 +12,34 @@ import {
   SITE_URL,
 } from "@/lib/site";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Fonts are downloaded at build time and served from the site itself.
+// The CSS variables are used in globals.css (@theme).
+const cardo = Cardo({
+  weight: ["400", "700"],
   subsets: ["latin"],
+  variable: "--font-cardo",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const sourceSans = Source_Sans_3({
+  weight: ["400", "600", "700"],
   subsets: ["latin"],
+  variable: "--font-source-sans",
+  display: "swap",
+});
+
+const cormorantGaramond = Cormorant_Garamond({
+  weight: ["400", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-cormorant-garamond",
+  display: "swap",
+});
+
+const lato = Lato({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  variable: "--font-lato",
+  display: "swap",
 });
 
 export const metadata = {
@@ -62,7 +87,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="pt-BR">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${cardo.variable} ${sourceSans.variable} ${cormorantGaramond.variable} ${lato.variable} antialiased`}
       >
         {children}
       </body>
