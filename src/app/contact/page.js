@@ -1,8 +1,14 @@
-"use client";
-
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Image from "next/image";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Contato",
+  description:
+    "Fale com a Pizzaria Olivetto: e-mail, telefone e endereço na Av. Presidente Vargas, no centro do Rio de Janeiro.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

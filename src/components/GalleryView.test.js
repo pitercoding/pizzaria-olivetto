@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import GalleryPage from "./page";
+import GalleryView from "./GalleryView";
 
 // The header and footer are not part of what is being tested here
 vi.mock("@/components/Header", () => ({ default: () => null }));
@@ -14,14 +14,14 @@ const openPhoto = async (user, name) => {
 
 describe("Gallery lightbox", () => {
   it("renders the 10 thumbnails as buttons and no dialog at first", () => {
-    render(<GalleryPage />);
+    render(<GalleryView />);
     expect(screen.getAllByRole("button", { name: /Ampliar foto/ })).toHaveLength(10);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("opens the dialog with the photo position and moves focus to the close button", async () => {
     const user = userEvent.setup();
-    render(<GalleryPage />);
+    render(<GalleryView />);
 
     const dialog = await openPhoto(user, "Mesa 1");
 
@@ -32,7 +32,7 @@ describe("Gallery lightbox", () => {
 
   it("navigates with the arrow keys and wraps around", async () => {
     const user = userEvent.setup();
-    render(<GalleryPage />);
+    render(<GalleryView />);
 
     await openPhoto(user, "Ambiente interno 1");
 
@@ -45,7 +45,7 @@ describe("Gallery lightbox", () => {
 
   it("navigates with the previous and next buttons", async () => {
     const user = userEvent.setup();
-    render(<GalleryPage />);
+    render(<GalleryView />);
 
     await openPhoto(user, "Mesa 1");
 
@@ -58,7 +58,7 @@ describe("Gallery lightbox", () => {
 
   it("closes with Escape and returns focus to the thumbnail that opened it", async () => {
     const user = userEvent.setup();
-    render(<GalleryPage />);
+    render(<GalleryView />);
 
     await openPhoto(user, "Forno");
     await user.keyboard("{Escape}");
@@ -69,7 +69,7 @@ describe("Gallery lightbox", () => {
 
   it("keeps keyboard focus inside the dialog", async () => {
     const user = userEvent.setup();
-    render(<GalleryPage />);
+    render(<GalleryView />);
 
     await openPhoto(user, "Mesa 1");
     const close = screen.getByRole("button", { name: "Fechar galeria ampliada" });

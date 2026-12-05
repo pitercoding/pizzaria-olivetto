@@ -1,5 +1,11 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import {
+  OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,8 +18,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Pizzaria Olivetto | Pizza artesanal no Rio de Janeiro",
-  description: "Um pedaço da Itália no centro do Rio de Janeiro.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Pizzaria Olivetto | Pizza artesanal no Rio de Janeiro",
+    template: "%s | Pizzaria Olivetto",
+  },
+  description: SITE_DESCRIPTION,
   keywords: [
     "pizzaria no Rio de Janeiro",
     "pizza artesanal RJ",
@@ -22,21 +32,16 @@ export const metadata = {
     "melhor pizza do Rio",
     "reservar mesa pizzaria",
   ],
-  authors: [{ name: "Pizzaria Olivetto", url: "https://pizzariaolivetto.com" }],
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  // Defaults for the home page. Other pages set their own canonical and
+  // Open Graph data with pageMetadata() from src/lib/seo.js.
   openGraph: {
     title: "Pizzaria Olivetto | Pizza artesanal no Rio de Janeiro",
     description:
       "Descubra a verdadeira pizza italiana na Pizzaria Olivetto. Forno a lenha, ingredientes frescos e um ambiente acolhedor no coração do Rio.",
-    url: "https://pizzariaolivetto.com",
-    siteName: "Pizzaria Olivetto",
-    images: [
-      {
-        url: "/og-image.jpg", // Open Graph
-        width: 1200,
-        height: 630,
-        alt: "Pizza artesanal da Pizzaria Olivetto",
-      },
-    ],
+    url: "/",
+    siteName: SITE_NAME,
+    images: [OG_IMAGE],
     locale: "pt_BR",
     type: "website",
   },
@@ -46,13 +51,10 @@ export const metadata = {
     description:
       "Um pedaço da Itália no centro do Rio de Janeiro. Experimente nossas pizzas artesanais no forno a lenha.",
     creator: "@pizzariaolivetto",
-    images: ["/og-image.jpg"],
+    images: [OG_IMAGE.url],
   },
   icons: {
     icon: "/favicon.ico",
-  },
-  alternates: {
-    canonical: "https://pizzariaolivetto.com",
   },
 };
 
