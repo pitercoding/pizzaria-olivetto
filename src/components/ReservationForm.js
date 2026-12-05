@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useForm, ValidationError } from "@formspree/react";
 import { toLocalISODate } from "@/lib/hours";
 import { validateReservation, MAX_GUESTS } from "@/lib/reservation";
@@ -17,6 +17,18 @@ const INITIAL_VALUES = {
   message: "",
 };
 
+// Date limits only exist in the browser (they depend on today in the user's time
+// zone). useSyncExternalStore returns null while the page is prerendered or
+// hydrated and the real value right after, without setting state in an effect.
+const noopSubscribe = () => () => {};
+const getServerDate = () => null;
+const getMinDate = () => toLocalISODate();
+const getMaxDate = () => {
+  const twoMonthsLater = new Date();
+  twoMonthsLater.setMonth(twoMonthsLater.getMonth() + 2);
+  return toLocalISODate(twoMonthsLater);
+};
+
 const baseInputClass =
   "w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none";
 
@@ -25,18 +37,9 @@ export default function ReservationForm() {
   const [values, setValues] = useState(INITIAL_VALUES);
   const [touched, setTouched] = useState({});
   const [submitted, setSubmitted] = useState(false);
-  const [bounds, setBounds] = useState({ minDate: null, maxDate: null });
-
-  // The page is prerendered at build time, so the date limits are computed
-  // in the browser (in the user's local time zone) after the first render.
-  useEffect(() => {
-    const twoMonthsLater = new Date();
-    twoMonthsLater.setMonth(twoMonthsLater.getMonth() + 2);
-    setBounds({
-      minDate: toLocalISODate(),
-      maxDate: toLocalISODate(twoMonthsLater),
-    });
-  }, []);
+  const minDate = useSyncExternalStore(noopSubscribe, getMinDate, getServerDate);
+  const maxDate = useSyncExternalStore(noopSubscribe, getMaxDate, getServerDate);
+  const bounds = { minDate, maxDate };
 
   // Errors are derived from the values, so changing the date also revalidates the time.
   const errors = validateReservation(values, bounds);
