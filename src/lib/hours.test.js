@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   OPENING_HOURS,
+  formatLongDate,
   formatTime,
   getDayOfWeek,
   getHoursForDate,
@@ -95,5 +96,13 @@ describe("formatTime", () => {
   it("shows midnight as 00:00 and leaves other times unchanged", () => {
     expect(formatTime("24:00")).toBe("00:00");
     expect(formatTime("17:00")).toBe("17:00");
+  });
+});
+
+describe("formatLongDate", () => {
+  it("writes the date in Portuguese using the local calendar day", () => {
+    // new Date("2026-12-08") would be parsed as UTC and show Monday in Brazil
+    expect(formatLongDate(TUESDAY)).toBe("terça-feira, 8 de dezembro de 2026");
+    expect(formatLongDate(SUNDAY)).toBe("domingo, 13 de dezembro de 2026");
   });
 });

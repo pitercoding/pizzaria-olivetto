@@ -35,6 +35,18 @@ export function getDayOfWeek(isoDate) {
   return new Date(year, month - 1, day).getDay();
 }
 
+// Long date in Portuguese for a YYYY-MM-DD string, e.g. "terça-feira, 8 de dezembro de 2026".
+// Built from local date parts for the same reason as getDayOfWeek().
+export function formatLongDate(isoDate) {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  return new Intl.DateTimeFormat("pt-BR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(year, month - 1, day));
+}
+
 // Opening hours for a YYYY-MM-DD date, or null when the restaurant is closed.
 export function getHoursForDate(isoDate) {
   const dayOfWeek = getDayOfWeek(isoDate);
