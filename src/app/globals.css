@@ -1,9 +1,7 @@
 @import "tailwindcss";
 
-/* ================================
-   Importação de fontes do Google
-   ================================ */
-@import url('https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&family=Source+Sans+Pro:wght@400;600;700&family=Cormorant+Garamond:wght@400;600;700&family=Lato:wght@400;700&display=swap');
+/* TODO: the custom fonts (Cardo, Source Sans Pro, Cormorant Garamond, Lato) are
+   not loaded yet. They will be added with next/font in the fonts task. */
 
 /* ================================
    Cores globais
