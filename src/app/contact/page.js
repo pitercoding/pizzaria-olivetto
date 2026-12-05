@@ -22,7 +22,7 @@ export default function ContactPage() {
           alt="Banner Contato"
           fill
           className="object-cover object-center rounded-lg"
-          priority
+          preload
         />
         {/* Overlay escuro transparente */}
         <div className="absolute inset-0 bg-black/30 rounded-lg flex items-center justify-center">

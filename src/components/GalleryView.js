@@ -89,7 +89,7 @@ export default function GalleryView() {
           alt="banner-galeria"
           fill
           className="object-cover object-center rounded-lg"
-          priority
+          preload
         />
         <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
           <h1 className="text-5xl md:text-7xl font-serif font-bold text-white text-center px-4">

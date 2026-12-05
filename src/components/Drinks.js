@@ -8,7 +8,6 @@ export default function Drinks() {
         src="/drinks-bg.jpg"
         alt="Fundo da seção de bebidas"
         fill
-        priority
         className="object-cover object-center -z-10"
       />
 

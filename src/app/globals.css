@@ -1,8 +1,5 @@
 @import "tailwindcss";
 
-/* TODO: the custom fonts (Cardo, Source Sans Pro, Cormorant Garamond, Lato) are
-   not loaded yet. They will be added with next/font in the fonts task. */
-
 /* ================================
    Cores globais
    ================================ */
@@ -16,15 +13,12 @@
   --color-foreground: var(--foreground);
 
   /* Fontes padrão do site */
-  --font-sans: 'Source Sans Pro', sans-serif;
-  --font-serif: 'Cardo', serif;
+  --font-sans: var(--font-source-sans), sans-serif;
+  --font-serif: var(--font-cardo), serif;
 
   /* Fontes exclusivas para Header/Footer */
-  --font-serif-footer: 'Cormorant Garamond', serif;
-  --font-sans-footer: 'Lato', sans-serif;
-
-  /* Monoespaçada (usada pelo Next para código) */
-  --font-mono: var(--font-geist-mono);
+  --font-serif-footer: var(--font-cormorant-garamond), serif;
+  --font-sans-footer: var(--font-lato), sans-serif;
 }
 
 /* ================================
@@ -33,5 +27,5 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans); /* Fonte padrão: Source Sans Pro */
+  font-family: var(--font-sans); /* Fonte padrão: Source Sans 3 */
 }
