@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FaInstagram, FaTiktok, FaGithub, FaLinkedin } from "react-icons/fa";
 
 export default function Footer() {
@@ -31,7 +32,7 @@ export default function Footer() {
               <a href="/bebidas.pdf" target="_blank" rel="noopener noreferrer">Bebidas</a>
             </li>
             <li>
-              <a href="/contact">Contato</a>
+              <Link href="/contact">Contato</Link>
             </li>
           </ul>
         </div>
