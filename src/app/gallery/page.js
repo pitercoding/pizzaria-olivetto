@@ -132,7 +132,7 @@ export default function GaleriaPage() {
           role="dialog"
           aria-modal="true"
           aria-label={`${images[currentIndex].alt}, foto ${currentIndex + 1} de ${images.length}`}
-          className="fixed inset-0 bg-black bg-opacity-90 flex justify-center items-center z-50"
+          className="fixed inset-0 bg-black/90 flex justify-center items-center z-50"
         >
           <button
             type="button"
@@ -160,7 +160,7 @@ export default function GaleriaPage() {
             type="button"
             onClick={showPrev}
             aria-label="Foto anterior"
-            className="absolute left-6 text-white text-4xl font-bold px-2 py-1 bg-black bg-opacity-40 rounded-full hover:bg-opacity-70"
+            className="absolute left-6 text-white text-4xl font-bold px-2 py-1 bg-black/40 rounded-full hover:bg-black/70"
           >
             <span aria-hidden="true">‹</span>
           </button>
@@ -168,7 +168,7 @@ export default function GaleriaPage() {
             type="button"
             onClick={showNext}
             aria-label="Próxima foto"
-            className="absolute right-6 text-white text-4xl font-bold px-2 py-1 bg-black bg-opacity-40 rounded-full hover:bg-opacity-70"
+            className="absolute right-6 text-white text-4xl font-bold px-2 py-1 bg-black/40 rounded-full hover:bg-black/70"
           >
             <span aria-hidden="true">›</span>
           </button>
