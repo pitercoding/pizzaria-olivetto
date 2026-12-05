@@ -15,16 +15,6 @@ updates:
         update-types:
           - minor
           - patch
-    ignore:
-      # Next.js 16 is a separate migration. Patch and minor releases of 15.x still arrive.
-      - dependency-name: next
-        update-types: ["version-update:semver-major"]
-      - dependency-name: eslint-config-next
-        update-types: ["version-update:semver-major"]
-      # eslint-config-next 15 only supports ESLint up to version 9, so ESLint 10
-      # breaks "npm install". Remove this when eslint-config-next supports ESLint 10.
-      - dependency-name: eslint
-        update-types: ["version-update:semver-major"]
 
   # Versions of the actions used in .github/workflows
   - package-ecosystem: github-actions
