@@ -5,21 +5,26 @@ import ReservationForm from "./ReservationForm";
 
 // Formspree is mocked so no request is ever sent
 const formspree = vi.hoisted(() => ({
-  state: { submitting: false, succeeded: false, errors: [] },
+  state: { submitting: false, succeeded: false, errors: null },
   handleSubmit: vi.fn((event) => event.preventDefault()),
+  reset: vi.fn(),
 }));
 
 vi.mock("@formspree/react", () => ({
-  useForm: () => [formspree.state, formspree.handleSubmit],
+  useForm: () => [formspree.state, formspree.handleSubmit, formspree.reset],
   ValidationError: () => null,
 }));
+
+// Formspree reports failures as a SubmissionError object, and no failure as null
+const SUBMISSION_ERROR = { kind: "error" };
 
 // 2026-12-04 is a Friday. Only Date is faked, so user-event timers keep working.
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(new Date(2026, 11, 4, 22, 30));
-  formspree.state = { submitting: false, succeeded: false, errors: [] };
+  formspree.state = { submitting: false, succeeded: false, errors: null };
   formspree.handleSubmit.mockClear();
+  formspree.reset.mockClear();
 });
 
 afterEach(() => {
@@ -117,22 +122,62 @@ describe("ReservationForm", () => {
     expect(honeypot.closest("[aria-hidden='true']")).not.toBeNull();
   });
 
-  it("shows the success message after a successful submission", () => {
-    formspree.state = { submitting: false, succeeded: true, errors: [] };
-    render(<ReservationForm />);
+  it("replaces the form with a confirmation card that summarizes the reservation", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<ReservationForm />);
+    await fillValidForm(user);
 
-    expect(screen.getByRole("status")).toHaveTextContent("Reserva enviada com sucesso");
+    formspree.state = { submitting: false, succeeded: true, errors: null };
+    rerender(<ReservationForm />);
+
+    const status = screen.getByRole("status");
+    expect(status).toHaveFocus();
+    expect(screen.getByRole("heading", { name: "Reserva recebida!" })).toBeInTheDocument();
+    expect(status).toHaveTextContent("terça-feira, 8 de dezembro de 2026");
+    expect(status).toHaveTextContent("19:00");
+    expect(status).toHaveTextContent("Racha Cuca");
+    expect(status).toHaveTextContent("racha@example.com");
+    expect(screen.queryByRole("button", { name: "Reservar agora" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Voltar ao início" })).toHaveAttribute("href", "/");
   });
 
-  it("shows a generic error when Formspree reports a failure", () => {
-    formspree.state = { submitting: false, succeeded: false, errors: [{ message: "x" }] };
-    render(<ReservationForm />);
+  it("starts a new reservation with an empty form", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<ReservationForm />);
+    await fillValidForm(user);
 
-    expect(screen.getByRole("alert")).toHaveTextContent("Ocorreu um erro");
+    formspree.state = { submitting: false, succeeded: true, errors: null };
+    rerender(<ReservationForm />);
+    await user.click(screen.getByRole("button", { name: "Fazer outra reserva" }));
+    expect(formspree.reset).toHaveBeenCalledTimes(1);
+
+    // Formspree's reset clears `succeeded`, which brings the form back
+    formspree.state = { submitting: false, succeeded: false, errors: null };
+    rerender(<ReservationForm />);
+    expect(screen.getByLabelText("Nome")).toHaveValue("");
+    expect(screen.getByLabelText("Número de pessoas")).toHaveValue(null);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("keeps the typed data and offers the contact e-mail when Formspree fails", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<ReservationForm />);
+    await fillValidForm(user);
+
+    formspree.state = { submitting: false, succeeded: false, errors: SUBMISSION_ERROR };
+    rerender(<ReservationForm />);
+
+    expect(screen.getByRole("alert")).toHaveTextContent("Ocorreu um erro ao enviar sua reserva");
+    expect(screen.getByRole("link", { name: "pizzariaolivetto@gmail.com" })).toHaveAttribute(
+      "href",
+      "mailto:pizzariaolivetto@gmail.com"
+    );
+    expect(screen.getByLabelText("Nome")).toHaveValue("Racha Cuca");
+    expect(screen.getByRole("button", { name: "Reservar agora" })).toBeEnabled();
   });
 
   it("disables the button while submitting", () => {
-    formspree.state = { submitting: true, succeeded: false, errors: [] };
+    formspree.state = { submitting: true, succeeded: false, errors: null };
     render(<ReservationForm />);
 
     expect(screen.getByRole("button", { name: "Enviando..." })).toBeDisabled();
